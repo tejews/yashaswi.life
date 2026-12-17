@@ -1,0 +1,27 @@
+# yashaswi.life
+
+A digital autobiography and portfolio by Yashaswi, a creative developer. The home
+page is an interactive journey: an animated landscape with a thread of light that
+the visitor scrolls through. All content is in English.
+
+## Sub-pages
+
+- /work — index of projects (case studies).
+- /work/kiln — project case study.
+- /work/lumen — project case study.
+- /work/prakasha — project case study (featured).
+- /work/tidepool — project case study.
+- /philosophy — four guiding principles of how Yashaswi builds software.
+- /colophon — technical and design notes: typography, color, motion, 3D, audio, stack.
+
+## Contact
+
+- Email: hello@yashaswi.life
+- GitHub: https://github.com/yashaswi
+- LinkedIn: https://linkedin.com/in/yashaswi
+
+## Tech stack
+
+Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS v4,
+Contentlayer (MDX), Three.js / @react-three/fiber, GSAP, Lenis, Web Audio API
+(generative audio), deployed on Vercel.

@@ -1,0 +1,459 @@
+@import "tailwindcss";
+@plugin '@tailwindcss/typography';
+@plugin '@tailwindcss/forms';
+
+@theme {
+  /* Font Variables - loaded via next/font in layout.tsx */
+  --font-inter-tight: "Inter Tight", system-ui, sans-serif;
+  --font-noto-devanagari: "Noto Sans Devanagari", var(--font-inter-tight), system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Color System - OKLCH */
+  --color-void: oklch(0.03 0 0);
+  --color-ember: oklch(0.15 0.02 30);
+  --color-dawn: oklch(0.35 0.08 45);
+  --color-morning: oklch(0.55 0.12 60);
+  --color-zenith: oklch(0.85 0.15 85);
+  --color-horizon: oklch(0.95 0.02 95);
+  --color-thread: oklch(0.72 0.18 75);
+  --color-memory: oklch(0.48 0.14 280);
+  --color-growth: oklch(0.58 0.16 145);
+  --color-warning: oklch(0.52 0.22 25);
+
+  /* Semantic mappings */
+  --color-bg: var(--color-void);
+  --color-fg: var(--color-horizon);
+  --color-muted: var(--color-morning);
+  --color-accent: var(--color-thread);
+  --color-card: var(--color-ember);
+  --color-border: oklch(1 0 0 / 0.08);
+
+  /* Animation Durations */
+  --duration-micro: 150ms;
+  --duration-meso: 400ms;
+  --duration-macro: 800ms;
+  --duration-ritual: 1600ms;
+
+  /* Easing functions */
+  --ease-thread: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-breath: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-bloom: cubic-bezier(0, 0.8, 0.2, 1);
+  --ease-settle: cubic-bezier(0.1, 0.7, 0.3, 1);
+  --ease-seed: cubic-bezier(0.3, 0, 0.5, 0.8);
+  --ease-page: cubic-bezier(0.32, 0, 0.67, 0);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -moz-tab-size: 2;
+    tab-size: 2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    font-family: var(--font-inter-tight), system-ui, sans-serif;
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    line-height: 1.7;
+    font-weight: 400;
+    color: var(--color-fg);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: oklch(0.72 0.18 75 / 0.3);
+    color: var(--color-fg);
+  }
+
+  ::target-text {
+    background-color: oklch(0.72 0.18 75 / 0.4);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --color-bg: oklch(0 0 0);
+      --color-fg: oklch(1 0 0);
+      --color-muted: oklch(0.7 0 0);
+      --color-accent: oklch(1 0 0);
+      --color-card: oklch(0.1 0 0);
+      --color-border: oklch(1 0 0);
+
+      /* Base tokens — remap so fg-* and bg-* utilities that read base tokens also adapt */
+      --color-void: oklch(0 0 0);
+      --color-ember: oklch(0.1 0 0);
+      --color-dawn: oklch(0.7 0 0);
+      --color-morning: oklch(0.85 0 0);
+      --color-zenith: oklch(0.95 0 0);
+      --color-horizon: oklch(1 0 0);
+      --color-thread: oklch(1 0 0);
+      --color-memory: oklch(0.9 0 0);
+      --color-growth: oklch(0.9 0 0);
+      --color-warning: oklch(0.9 0 0);
+    }
+  }
+}
+
+@layer components {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only fixed top-4 left-4 z-50 px-4 py-2 rounded-lg font-medium transition-all duration-150;
+    background-color: var(--color-thread);
+    color: var(--color-void);
+  }
+
+  .container-page {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-text {
+    background: linear-gradient(
+      to right,
+      var(--color-thread),
+      var(--color-zenith),
+      var(--color-horizon)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: var(--color-card);
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, oklch(0.72 0.18 75 / 0.3), oklch(0.85 0.15 85 / 0.1));
+    z-index: -1;
+  }
+
+  .card-base {
+    background-color: color-mix(in oklch, var(--color-card) 80%, transparent);
+    backdrop-filter: blur(20px);
+    border: 1px solid color-mix(in oklch, var(--color-border) 50%, transparent);
+    border-radius: 1rem;
+    transition: all var(--duration-meso) var(--ease-thread);
+  }
+  .card-base:hover {
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-ritual {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-medium;
+    color: var(--color-horizon);
+    background-color: color-mix(in oklch, var(--color-ember) 50%, transparent);
+    border: 1px solid color-mix(in oklch, var(--color-border) 50%, transparent);
+    border-radius: 9999px;
+    transition: all var(--duration-meso) var(--ease-thread);
+  }
+  .btn-ritual:hover {
+    background-color: var(--color-ember);
+    border-color: color-mix(in oklch, var(--color-thread) 50%, transparent);
+    box-shadow: var(--shadow-thread);
+  }
+  .btn-ritual:focus-visible {
+    outline: 3px solid var(--color-thread);
+    outline-offset: 2px;
+  }
+  .btn-ritual:active {
+    transform: scale(0.98);
+  }
+
+  .btn-ritual:disabled {
+    @apply opacity-40 cursor-not-allowed hover:scale-100 hover:shadow-none;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 w-full h-[1px];
+    background-color: var(--color-thread);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-meso) var(--ease-thread);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .chapter-marker {
+    @apply flex items-center gap-2 text-sm font-mono;
+    color: var(--color-muted);
+  }
+
+  .chapter-marker::before {
+    content: "";
+    @apply w-2 h-2 rounded-full;
+    background-color: var(--color-thread);
+  }
+
+  .ritual-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 text-sm;
+    color: var(--color-thread);
+    background-color: color-mix(in oklch, var(--color-thread) 10%, transparent);
+    border: 1px solid color-mix(in oklch, var(--color-thread) 20%, transparent);
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .text-shadow-thread {
+    text-shadow: 0 0 20px color-mix(in oklch, var(--color-thread) 50%, transparent), 0 0 40px
+      color-mix(in oklch, var(--color-thread) 30%, transparent);
+  }
+
+  .animate-in {
+    animation: fadeIn var(--duration-macro) var(--ease-bloom) forwards;
+  }
+
+  .stagger-1 {
+    animation-delay: 100ms;
+  }
+  .stagger-2 {
+    animation-delay: 200ms;
+  }
+  .stagger-3 {
+    animation-delay: 300ms;
+  }
+  .stagger-4 {
+    animation-delay: 400ms;
+  }
+  .stagger-5 {
+    animation-delay: 500ms;
+  }
+  .stagger-6 {
+    animation-delay: 600ms;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Custom color utilities for semantic colors */
+  .fg-void {
+    color: var(--color-void);
+  }
+  .fg-ember {
+    color: var(--color-ember);
+  }
+  .fg-dawn {
+    color: var(--color-dawn);
+  }
+  .fg-morning {
+    color: var(--color-morning);
+  }
+  .fg-zenith {
+    color: var(--color-zenith);
+  }
+  .fg-horizon {
+    color: var(--color-horizon);
+  }
+  .fg-thread {
+    color: var(--color-thread);
+  }
+  .fg-memory {
+    color: var(--color-memory);
+  }
+  .fg-growth {
+    color: var(--color-growth);
+  }
+  .fg-warning {
+    color: var(--color-warning);
+  }
+  .fg-muted {
+    color: var(--color-muted);
+  }
+  .fg-accent {
+    color: var(--color-accent);
+  }
+
+  .bg-void {
+    background-color: var(--color-void);
+  }
+  .bg-ember {
+    background-color: var(--color-ember);
+  }
+  .bg-dawn {
+    background-color: var(--color-dawn);
+  }
+  .bg-morning {
+    background-color: var(--color-morning);
+  }
+  .bg-zenith {
+    background-color: var(--color-zenith);
+  }
+  .bg-horizon {
+    background-color: var(--color-horizon);
+  }
+  .bg-thread {
+    background-color: var(--color-thread);
+  }
+  .bg-memory {
+    background-color: var(--color-memory);
+  }
+  .bg-growth {
+    background-color: var(--color-growth);
+  }
+  .bg-warning {
+    background-color: var(--color-warning);
+  }
+  .bg-card {
+    background-color: var(--color-card);
+  }
+  .bg-bg {
+    background-color: var(--color-bg);
+  }
+  .bg-fg {
+    background-color: var(--color-fg);
+  }
+  .bg-muted {
+    background-color: var(--color-muted);
+  }
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
+
+  .border-thread {
+    border-color: var(--color-thread);
+  }
+  .border-border {
+    border-color: var(--color-border);
+  }
+  .border-card {
+    border-color: var(--color-card);
+  }
+
+  .outline-thread {
+    outline-color: var(--color-thread);
+  }
+
+  .shadow-thread {
+    box-shadow: var(--shadow-thread);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .backdrop-blur-thread {
+    backdrop-filter: blur(20px);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

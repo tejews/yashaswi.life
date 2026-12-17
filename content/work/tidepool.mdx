@@ -1,0 +1,25 @@
+---
+title: 'Tidepool'
+description: 'A realtime collaborative canvas engine — think Figma meets Miro — built on WebRTC, CRDTs, and a custom WebGL renderer that handles 10,000+ concurrent objects at 60fps.'
+role: 'Co-founder, CTO'
+year: '2024'
+tags: ['websockets', 'crdt', 'canvas', 'performance']
+github: 'https://github.com/yashaswi/tidepool'
+---
+
+Collaboration is hard. Real-time collaboration on an infinite canvas with sub-millisecond latency is harder. Tidepool started from a simple frustration: why does every collaborative tool feel laggy, or lose edits, or force you into a single cursor?
+
+We built on Yjs (CRDT) for conflict-free merging, WebRTC data channels for peer-to-peer latency, and a custom WebGL 2 renderer that batches draws, culls off-screen objects, and uses instanced rendering for repeated shapes. The result: 50 simultaneous cursors, 10,000+ vector objects, 60fps on a 2018 MacBook Air.
+
+The architecture separates concerns cleanly: the CRDT layer knows nothing about rendering; the renderer knows nothing about networking; the signaling server is stateless and horizontally scalable. You can swap the transport (WebRTC → WebSocket → WebTransport) without touching the canvas.
+
+<strong>Highlights</strong>
+
+- Yjs CRDT backbone — offline-first, conflict-free, peer-to-peer capable
+- Custom WebGL 2 renderer with instanced draws, frustum culling, and dirty-rect invalidation
+- WebRTC mesh + selective forwarding unit (SFU) for sub-50ms p99 latency at scale
+- Infinite canvas with quadtree spatial index — pan/zoom never drops frames
+- Vector primitives (rect, ellipse, path, text, image, embed) with boolean operations
+- Plugin API: custom tools, exporters, importers, real-time presence widgets
+- End-to-end encryption option for private workspaces (WebRTC DTLS + application-layer AES-GCM)
+- Exports to SVG, PDF, PNG, and a portable `.tide` format with full history

@@ -1,0 +1,26 @@
+---
+title: 'Kiln'
+description: 'A static site generator built for the MDX + Contentlayer era — zero-config, type-safe, and fast enough that you forget it exists.'
+role: 'Creator, maintainer'
+year: '2023'
+tags: ['next.js', 'mdx', 'ssg', 'dx']
+github: 'https://github.com/yashaswi/kiln'
+---
+
+Every SSG makes you choose: flexibility or conventions? Type safety or velocity? Kiln rejects the trade-off. It wraps Next.js App Router, Contentlayer, and MDX into a single binary that gives you typed content collections, automatic routing, image optimization, and incremental builds — all with zero config files.
+
+The philosophy: **content is code, code is content**. Write MDX with frontmatter; get TypeScript types instantly. Add a field to your schema; the dev server hot-reloads the types. Deploy to Vercel, Netlify, Cloudflare Pages, or a static bucket — the output is standard Next.js, no vendor lock-in.
+
+Kiln powers this site. It powers documentation sites for three open-source projects. It powers a design-system documentation hub serving 200+ pages with sub-100ms TTFB. The best tool is the one you stop noticing.
+
+<strong>Highlights</strong>
+
+- Contentlayer-powered type-safe content collections with Zod schema validation
+- Automatic file-system routing — `content/docs/getting-started.mdx` → `/docs/getting-started`
+- MDX with custom components, frontmatter typing, and remark/rehype plugin pipeline
+- Incremental builds: only changed pages rebuild; dev server updates in under 200ms
+- Image optimization via Next.js Image — local and remote, AVIF/WebP, responsive sizes
+- SEO metadata, Open Graph, Twitter cards, and JSON-LD generated from frontmatter
+- RSS, sitemap, and llms.txt generated automatically
+- CLI for scaffolding (`kiln new`), dev (`kiln dev`), build (`kiln build`), preview (`kiln preview`)
+- Extensible via Next.js config — no Kiln-specific config file ever required

@@ -1,0 +1,25 @@
+---
+title: 'Lumen'
+description: 'An open-source design system and token pipeline that compiles semantic design decisions into framework-agnostic CSS custom properties, TypeScript types, and Figma tokens.'
+role: 'Lead architect, maintainer'
+year: '2025'
+tags: ['design-systems', 'css', 'oklch', 'tooling']
+github: 'https://github.com/yashaswi/lumen'
+---
+
+Design systems usually ossify into component libraries. Lumen refuses that. It is a *pipeline* — a single source of truth (OKLCH color space, semantic naming, fluid type scales, spacing rhythms) that compiles to whatever you need: CSS custom properties for the browser, TypeScript types for type-safe theming, Figma variables for designers, even Tailwind config for utility-first teams.
+
+The core insight: **tokens are not values, they are decisions**. A token named `--color-interactive-primary` carries intent that `--color-blue-500` never will. When the brand shifts from blue to teal, you change one semantic token; every consumer — web, native, email, design tool — updates automatically.
+
+The pipeline is a CLI (`lumen build`) and a GitHub Action. It validates tokens against WCAG contrast, enforces naming conventions, generates documentation, and publishes npm packages per platform. Teams adopt it incrementally: start with colors, add spacing, then type, then motion. No big bang migration.
+
+<strong>Highlights</strong>
+
+- OKLCH-native color system with perceptual uniformity and P3 gamut support
+- Semantic token taxonomy: foundation → semantic → component → utility layers
+- Type-safe TypeScript output with branded types preventing token misuse
+- Figma plugin that syncs variables bidirectionally (design → code, code → design)
+- Contrast validation at build time — inaccessible combinations fail CI
+- Fluid type scales using `clamp()` and CSS `calc()` — no JS required at runtime
+- Framework-agnostic: works with vanilla CSS, Tailwind, Styled Components, CSS Modules, Lightning Web Components
+- Zero-runtime — all compilation happens at build time

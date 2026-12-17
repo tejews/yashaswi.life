@@ -1,0 +1,25 @@
+---
+title: 'Prakasha'
+description: 'This site — an interactive 3D autobiography where procedural terrain and luminous thread weave a life story you can explore.'
+role: 'Creator, designer, developer'
+year: '2026'
+tags: ['three.js', 'creative-coding', 'webgl', 'design']
+github: 'https://github.com/yashaswi/prakasha'
+featured: true
+---
+
+Prakasha ("illumination") began as a question: what if a portfolio weren't a list but a place? A landscape you walk through, where each chapter of a life is a chamber carved into living terrain, lit by a thread that remembers where you've been.
+
+I built the terrain engine from scratch — procedural meshes with LOD, contour lines that breathe with a compute shader, a thread simulation that uses GPU particles to trace your scroll into persistent geometry. The thread doesn't just follow; it *remembers*. Chambers visited glow brighter. Rituals completed leave permanent markers. The landscape is literally shaped by your presence.
+
+The visual language draws from the site's color system: void, ember, dawn, morning, zenith, horizon, thread, memory, growth. Each chapter has its own palette, its own timbre. The audio layer is a binaural drone that shifts register per chapter — sine for origin, FM for struggles, additive for craft, granular for future. Wear headphones; it matters.
+
+<strong>Highlights</strong>
+
+- Procedural terrain with compute-shader LOD and real-time contour lines
+- GPU particle thread (10,000+ particles) that records scroll history as persistent geometry
+- Five ritual interactions: press-and-hold chimes, each with unique timbre and visual bloom
+- Binaural audio engine with per-chapter timbre, rhythm, and spatialization
+- Quality tiers (cinematic/high/medium/lite) that gracefully adapt to device capability
+- Zero dependencies beyond Three.js, React Three Fiber, and GSAP for scroll orchestration
+- Built as a Next.js 15 App Router RSC with strict TypeScript, Contentlayer MDX, Tailwind v4
